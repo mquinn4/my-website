@@ -12,7 +12,7 @@ const sourceSerif = Source_Serif_4({
 export const metadata: Metadata = {
   title: 'Mackenzie Quinn | Cybersecurity',
   description:
-    'Portfolio of Mackenzie Quinn, a cybersecurity student at the University of Pittsburgh at Johnstown focused on systems, networking, and security.',
+    'Portfolio of Mackenzie Quinn, a cybersecurity student focused on systems, networking, cloud identity, and security.',
   generator: 'v0.app',
   icons: {
     icon: [

@@ -23,14 +23,13 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="scroll-mt-16 border-t">
       <div className="mx-auto max-w-5xl px-6 py-24">
-        <SectionHeading eyebrow="03 — About" title="About me" id="about-title" />
+        <SectionHeading eyebrow="04 — About" title="About me" id="about-title" />
 
         <div className="grid gap-12 md:grid-cols-[1.1fr_1fr] md:gap-16">
           <div className="flex flex-col gap-5 text-pretty text-lg leading-relaxed text-muted-foreground">
             <p>
-              {"I'm"} a cybersecurity student based in Johnstown, Pennsylvania, finishing my
-              Bachelor of Science at the University of Pittsburgh at Johnstown with a minor in
-              Criminal Justice.
+              {"I'm"} a cybersecurity student finishing my Bachelor of Science in Cybersecurity
+              with a minor in Criminal Justice.
             </p>
             <p>
               My work centers on understanding how systems behave and why they break. Whether {"it's"}{' '}
@@ -39,17 +38,8 @@ export function About() {
               cause, and delivering a clear resolution.
             </p>
             <p>
-              Years of customer-facing work have taught me to stay calm under pressure and explain
-              technical issues in plain language. I also use AI tools to streamline documentation
-              and support better decision-making.
-            </p>
-            <p>
-              <a
-                href="mailto:mackenzieq992@gmail.com"
-                className="font-medium text-primary underline-offset-4 hover:underline"
-              >
-                {"Let's connect"} &rarr;
-              </a>
+              I stay calm under pressure and enjoy explaining technical issues in plain language. I
+              also use AI tools to streamline documentation and support better decision-making.
             </p>
           </div>
 

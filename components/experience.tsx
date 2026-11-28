@@ -1,27 +1,5 @@
 import { SectionHeading, SubHeading } from '@/components/section-heading'
 
-const work = [
-  {
-    role: 'Cashier & Self Checkout Host',
-    org: 'Walmart',
-    location: 'Johnstown, PA',
-    period: 'Nov 2023 – Present',
-    points: [
-      'Take ownership of customer inquiries and point-of-sale issues in a fast-paced retail environment, performing initial troubleshooting, resolving register errors, and escalating complex issues promptly.',
-      'Deliver consistent, high-quality customer service across front-end and self-checkout stations while maintaining a calm, composed, and articulate demeanor during high-pressure situations.',
-    ],
-  },
-  {
-    role: 'Criminal Justice Tutor',
-    org: 'University of Pittsburgh at Johnstown',
-    location: 'Johnstown, PA',
-    period: 'Jan 2026 – Apr 2026',
-    points: [
-      'Conducted one-on-one tutoring sessions, translating complex concepts into clear, structured explanations and written study documentation tailored to individual student needs.',
-    ],
-  },
-]
-
 const projects = [
   {
     title: 'Windows OS Hardening & Access Control',
@@ -75,34 +53,6 @@ export function Experience() {
         <SectionHeading eyebrow="02 — Experience" title="My experience" id="experience-title" />
 
         <div className="flex flex-col gap-16">
-          <div>
-            <SubHeading>Work</SubHeading>
-            <ol className="flex flex-col gap-10">
-              {work.map((job) => (
-                <li key={job.role} className="grid gap-2 md:grid-cols-[12rem_1fr] md:gap-8">
-                  <p className="text-sm text-muted-foreground md:pt-1">{job.period}</p>
-                  <div>
-                    <h4 className="text-lg font-semibold">{job.role}</h4>
-                    <p className="text-sm text-primary">
-                      {job.org} &middot; {job.location}
-                    </p>
-                    <ul className="mt-4 flex flex-col gap-2 leading-relaxed text-muted-foreground">
-                      {job.points.map((point) => (
-                        <li key={point} className="flex gap-3">
-                          <span
-                            className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary/60"
-                            aria-hidden="true"
-                          />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-
           <div>
             <SubHeading>Cybersecurity Labs & Projects</SubHeading>
             <ul className="grid gap-4 sm:grid-cols-2">
