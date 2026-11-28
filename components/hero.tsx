@@ -1,4 +1,3 @@
-import { Mail, MapPin, Phone } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -13,9 +12,8 @@ export function Hero() {
           Mackenzie Quinn
         </h1>
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          Cybersecurity undergraduate at the University of Pittsburgh at Johnstown with a strong
-          foundation in Windows and Linux environments, network diagnostics, and hands-on security
-          labs.
+          Cybersecurity undergraduate with a strong foundation in Windows and Linux environments,
+          network diagnostics, cloud identity management, and hands-on security labs.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3">
@@ -23,37 +21,12 @@ export function Hero() {
             View my experience
           </a>
           <a
-            href="mailto:mackenzieq992@gmail.com"
+            href="#news"
             className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'px-5')}
           >
-            Get in touch
+            Latest news
           </a>
         </div>
-
-        <ul className="mt-14 flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:gap-8">
-          <li className="flex items-center gap-2">
-            <MapPin className="size-4 text-primary" aria-hidden="true" />
-            Johnstown, PA
-          </li>
-          <li>
-            <a
-              href="mailto:mackenzieq992@gmail.com"
-              className="flex items-center gap-2 transition-colors hover:text-foreground"
-            >
-              <Mail className="size-4 text-primary" aria-hidden="true" />
-              mackenzieq992@gmail.com
-            </a>
-          </li>
-          <li>
-            <a
-              href="tel:+18149554313"
-              className="flex items-center gap-2 transition-colors hover:text-foreground"
-            >
-              <Phone className="size-4 text-primary" aria-hidden="true" />
-              (814) 955-4313
-            </a>
-          </li>
-        </ul>
       </div>
     </section>
   )
