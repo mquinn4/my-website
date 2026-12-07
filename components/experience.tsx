@@ -19,7 +19,7 @@ const education = [
     period: 'May 2023 – Dec 2024',
     honors: "Dean's List Spring 2024, Fall 2024",
     coursework:
-      'Networking, Ethical Hacking, Wireshark, Hardware Operating Systems, Linux Operating Systems, Windows Server Management',
+      'Networking, Ethical Hacking, Wireshark, Hardware Operating Systems, Linux Operating Systems, Windows Server Management, Database Management Systems',
   },
 ]
 
