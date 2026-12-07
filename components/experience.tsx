@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { SectionHeading, SubHeading } from '@/components/section-heading'
-import { getPublishedProjects } from '@/lib/cms'
+import { ProjectCard } from '@/components/project-card'
+import { getLatestProjects } from '@/lib/cms'
 
 const education = [
   {
@@ -23,7 +24,7 @@ const education = [
 ]
 
 export async function Experience() {
-  const projects = await getPublishedProjects()
+  const { projects, total } = await getLatestProjects(4)
 
   return (
     <section
@@ -36,29 +37,23 @@ export async function Experience() {
 
         <div className="flex flex-col gap-16">
           <div>
-            <SubHeading>Cybersecurity Labs & Projects</SubHeading>
+            <div className="mb-6 flex items-center justify-between gap-4">
+              <SubHeading className="m-0">Cybersecurity Labs & Projects</SubHeading>
+              <Link
+                href="/projects"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                See more
+                <span className="sr-only">projects ({total} total)</span>
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
             <ul className="grid gap-4 sm:grid-cols-2">
               {projects.map((project) => (
-                <li
-                  key={project.slug}
-                  className="flex flex-col items-start rounded-xl border bg-background p-6"
-                >
-                  <h4 className="font-semibold">{project.data.title}</h4>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {project.data.description}
-                  </p>
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="group mt-5 inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    See more
-                    <span className="sr-only">about {project.data.title}</span>
-                    <ArrowRight
-                      className="size-4 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
+                <ProjectCard key={project.slug} project={project} />
               ))}
             </ul>
           </div>

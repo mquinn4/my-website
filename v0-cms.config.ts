@@ -8,6 +8,7 @@ export default defineConfig({
       schema: z.object({
         title: z.string().min(1),
         description: fields.textarea(),
+        date: fields.date().optional(),
         order: z.number().int().default(0),
         status: z.enum(['draft', 'published']).default('published'),
         tools: fields.tags().optional(),

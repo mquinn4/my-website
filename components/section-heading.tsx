@@ -17,9 +17,17 @@ export function SectionHeading({
   )
 }
 
-export function SubHeading({ children }: { children: React.ReactNode }) {
+export function SubHeading({
+  children,
+  className = 'mb-6',
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
   return (
-    <h3 className="mb-6 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+    <h3
+      className={`${className} text-xs font-semibold uppercase tracking-widest text-muted-foreground`}
+    >
       {children}
     </h3>
   )
