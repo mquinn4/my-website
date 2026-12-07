@@ -66,3 +66,55 @@
     @apply bg-background text-foreground font-sans;
   }
 }
+
+@layer components {
+  .project-prose {
+    @apply text-base leading-relaxed text-foreground;
+  }
+  .project-prose > * + * {
+    @apply mt-5;
+  }
+  .project-prose h2 {
+    @apply mt-12 font-serif text-2xl font-semibold tracking-tight;
+  }
+  .project-prose h3 {
+    @apply mt-8 font-serif text-xl font-semibold;
+  }
+  .project-prose p,
+  .project-prose li {
+    @apply text-pretty text-muted-foreground;
+  }
+  .project-prose > :first-child {
+    @apply mt-0;
+  }
+  .project-prose ul {
+    @apply list-disc pl-6;
+  }
+  .project-prose ol {
+    @apply list-decimal pl-6;
+  }
+  .project-prose li + li {
+    @apply mt-2;
+  }
+  .project-prose a {
+    @apply font-medium text-primary underline underline-offset-4;
+  }
+  .project-prose strong {
+    @apply font-semibold text-foreground;
+  }
+  .project-prose code {
+    @apply rounded bg-muted px-1.5 py-0.5 font-mono text-sm;
+  }
+  .project-prose pre {
+    @apply overflow-x-auto rounded-xl border bg-muted p-4 text-sm;
+  }
+  .project-prose pre code {
+    @apply bg-transparent p-0;
+  }
+  .project-prose img {
+    @apply rounded-xl border;
+  }
+  .project-prose blockquote {
+    @apply border-l-2 border-primary pl-4 italic;
+  }
+}

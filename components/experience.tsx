@@ -1,27 +1,8 @@
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import { SectionHeading, SubHeading } from '@/components/section-heading'
-
-const projects = [
-  {
-    title: 'Windows OS Hardening & Access Control',
-    description:
-      'Configured and hardened Windows operating systems, implementing local security policies, least-privilege permissions, and Access Control Lists (ACLs) to remediate vulnerabilities.',
-  },
-  {
-    title: 'Hypervisor & Virtual Lab Deployment',
-    description:
-      'Installed and configured hypervisors and isolated Linux and Windows VM environments using Oracle VirtualBox and Hyper-V for OS diagnostics and security testing.',
-  },
-  {
-    title: 'Network Packet Analysis & Spoofing Diagnostics',
-    description:
-      'Used Wireshark to capture and inspect network traffic, perform root-cause analysis on protocol anomalies, and evaluate ARP/MAC spoofing vectors.',
-  },
-  {
-    title: 'Cloud & Identity Management Configuration',
-    description:
-      'Configured Microsoft Entra ID for identity and access management and provisioned AWS accounts using IAM security best practices.',
-  },
-]
+import { ProjectCard } from '@/components/project-card'
+import { getLatestProjects } from '@/lib/cms'
 
 const education = [
   {
@@ -38,11 +19,13 @@ const education = [
     period: 'May 2023 – Dec 2024',
     honors: "Dean's List Spring 2024, Fall 2024",
     coursework:
-      'Networking, Ethical Hacking, Wireshark, Hardware Operating Systems, Linux Operating Systems, Windows Server Management',
+      'Networking, Ethical Hacking, Wireshark, Hardware Operating Systems, Linux Operating Systems, Windows Server Management, Database Management Systems',
   },
 ]
 
-export function Experience() {
+export async function Experience() {
+  const { projects, total } = await getLatestProjects(4)
+
   return (
     <section
       id="experience"
@@ -54,15 +37,23 @@ export function Experience() {
 
         <div className="flex flex-col gap-16">
           <div>
-            <SubHeading>Cybersecurity Labs & Projects</SubHeading>
+            <div className="mb-6 flex items-center justify-between gap-4">
+              <SubHeading className="m-0">Cybersecurity Labs & Projects</SubHeading>
+              <Link
+                href="/projects"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                See more
+                <span className="sr-only">projects ({total} total)</span>
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
             <ul className="grid gap-4 sm:grid-cols-2">
               {projects.map((project) => (
-                <li key={project.title} className="rounded-xl border bg-background p-6">
-                  <h4 className="font-semibold">{project.title}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {project.description}
-                  </p>
-                </li>
+                <ProjectCard key={project.slug} project={project} />
               ))}
             </ul>
           </div>
