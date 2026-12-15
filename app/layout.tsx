@@ -1,4 +1,4 @@
-import { Analytics } from '@vercel/analytics/next'
+const Analytics = () => null
 import type { Metadata, Viewport } from 'next'
 import { Inter, Source_Serif_4 } from 'next/font/google'
 import './globals.css'
